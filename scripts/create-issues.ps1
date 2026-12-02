@@ -3,7 +3,7 @@
 #
 # Usage:
 #   gh auth login
-#   .\scripts\create-issues.ps1                 # Prateek is not on GitHub: his issues are unassigned and name him in the body
+#   .\scripts\create-issues.ps1                 # creates everything and assigns owners
 #   .\scripts\create-issues.ps1 -DryRun         # print what would be created
 
 param(
@@ -15,7 +15,7 @@ $ErrorActionPreference = "Stop"
 
 $people = @{
     Lidiya   = "alwaysalearner1234"
-    Prateek  = $null
+    Prateek  = "1prateekanand"
     Shrikant = "shrikanthnahak1506-svg"
     Anshuman = "anshumanhq"
 }
@@ -236,4 +236,4 @@ Plan: docs/PLAN-INDEX.md
     Remove-Item $bodyFile -Force
 }
 
-Write-Host "Done. Prateek's issues are unassigned (not on GitHub) and name him as owner in the body."
+Write-Host "Done."

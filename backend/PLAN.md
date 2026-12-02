@@ -26,4 +26,4 @@ FastAPI REST endpoints, PDF/JSON parser, synthetic data generator, telemetry and
 API integration tests against a test database. End-to-end test over all 50+ triplets.
 
 ## Note
-Prateek is not on the GitHub repo, so his issues are created unassigned and name him as owner in the body.
+GitHub: @1prateekanand.

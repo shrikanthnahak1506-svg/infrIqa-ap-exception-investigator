@@ -8,7 +8,7 @@ Unstop team registration must be confirmed by **5 Dec 2026, 11:59 PM IST**.
 | Person | GitHub | Role | Plan file |
 |---|---|---|---|
 | Lidiya | @alwaysalearner1234 | Lead architect, multi-agent AI, initial Docker/CI/Infriqa deploy | [backend/ai/PLAN.md](../backend/ai/PLAN.md) |
-| Prateek | not on GitHub (unassigned) | Backend, PostgreSQL, synthetic data | [backend/PLAN.md](../backend/PLAN.md), [backend/db/PLAN.md](../backend/db/PLAN.md) |
+| Prateek | @1prateekanand | Backend, PostgreSQL, synthetic data | [backend/PLAN.md](../backend/PLAN.md), [backend/db/PLAN.md](../backend/db/PLAN.md) |
 | Shrikant | @shrikanthnahak1506-svg | Frontend, diff viewer, ops UI | [frontend/PLAN.md](../frontend/PLAN.md) |
 | Anshuman | @anshumanhq | DevOps, Infriqa diagnostics, benchmarking (joins Week 2) | [.github/PLAN.md](../.github/PLAN.md) |
 
