@@ -37,23 +37,31 @@ jobs:
       - run: docker build -t infriqa-backend:ci backend
       - run: docker run --rm infriqa-backend:ci
 
+  # Skips itself until Shrikant adds frontend/package.json and package-lock.json.
   frontend:
     runs-on: ubuntu-latest
-    if: hashFiles('frontend/package.json') != ''
     defaults:
       run:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - id: detect
+        run: |
+          if [ -f package.json ] && [ -f package-lock.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; echo "No frontend app yet, skipping."; fi
+      - if: steps.detect.outputs.present == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
-      - run: npm run lint --if-present
-      - run: npm test --if-present
-      - run: npm run build --if-present
+      - if: steps.detect.outputs.present == 'true'
+        run: npm ci
+      - if: steps.detect.outputs.present == 'true'
+        run: npm run lint --if-present
+      - if: steps.detect.outputs.present == 'true'
+        run: npm test --if-present
+      - if: steps.detect.outputs.present == 'true'
+        run: npm run build --if-present
 
   # Deploy to infriqa.ai is added in Task 13 once the Infriqa project and secrets exist.
   # Secrets belong in GitHub Actions secrets, never in the repo.
