@@ -16,7 +16,7 @@ One invoice, its purchase order, and its goods receipt note.
 }
 ```
 
-`grn` is `null` for the MISSING_GRN scenario.
+`grn` is `null` for the MISSING_GRN scenario. The invoice may also carry `vendor_bank_iban`, `contact_phone` and `tax_id`. These are always redacted before any LLM call.
 
 ## ExceptionTicket
 
@@ -62,7 +62,11 @@ Rules:
 - `status`: OPEN, ON_HOLD, ESCALATED, RESOLVED, AUTO_APPROVED.
 - `routing_path`: TIER_0_DETERMINISTIC (clean, zero LLM cost) or TIER_2_MULTI_AGENT.
 - `assigned_department`: Procurement, Warehouse & Logistics, or Finance.
-- A ticket without evidence (`line_item_diffs` empty for a quantity or price exception) is rejected.
+- `exception_type` also includes `UNORDERED_ITEM` (invoice line not on the PO), routed to Procurement.
+- A ticket without evidence (`line_item_diffs` empty for a quantity, price or unordered-item exception) is rejected.
+- `grn_id` is `null` for MISSING_GRN.
+- `line_item_diffs[]` may include `po_unit_price` (the PO price, for price variances). `po_qty` and `grn_qty` may be `null`.
+- Routing: Partial delivery and Missing GRN go to Warehouse & Logistics (SLA 24h). Price variance and Unordered item go to Procurement (48h). Duplicate invoice goes to Finance (12h).
 
 ## TelemetryLog
 
@@ -75,8 +79,13 @@ Rules:
   "tokens_used": 220,
   "estimated_cost_usd": 0.0006,
   "model_used": "tiered-reasoning-v1",
+  "naive_all_llm_cost_usd": 0.0,
   "pii_redaction_events": 2,
   "fallback_triggered": false,
   "created_at": "2026-12-04T10:15:00Z"
 }
 ```
+
+## Source of truth
+
+The Pydantic models in ackend/app/contracts.py are authoritative. JSON Schemas are generated into docs/schemas/ with python -m app.export_schemas (run from ackend/). CI fails if they are out of date.

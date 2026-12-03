@@ -1,0 +1,35 @@
+{
+  "ticket_id": "EXC-2026-001",
+  "invoice_id": "INV-8841",
+  "po_id": "PO-4410",
+  "grn_id": "GRN-9920",
+  "vendor_name": "Apex Industrial Supplies",
+  "status": "OPEN",
+  "routing_path": "TIER_2_MULTI_AGENT",
+  "exception_type": "PARTIAL_DELIVERY_OVERBILL",
+  "assigned_department": "Warehouse & Logistics",
+  "sla_hours_remaining": 24,
+  "confidence_score": 0.96,
+  "pii_redacted_fields": ["vendor_bank_iban", "contact_phone"],
+  "root_cause_summary": "Invoice bills for 100 units ($5,000), while GRN-9920 confirms only 75 units received ($3,750). Net variance: $1,250.",
+  "line_item_diffs": [
+    {
+      "item_code": "MTR-X2",
+      "description": "Industrial Servo Motor X2",
+      "po_qty": 100,
+      "grn_qty": 75,
+      "invoice_qty": 100,
+      "unit_price": 50.0,
+      "variance_amount": 1250.0
+    }
+  ],
+  "recommended_action": "Hold $1,250 payment; issue credit memo request referencing GRN-9920.",
+  "drafted_communication": "Subject: Quantity Discrepancy on INV-8841 / PO-4410...",
+  "telemetry": {
+    "latency_ms": 1420,
+    "tokens_used": 680,
+    "estimated_cost_usd": 0.0018,
+    "naive_all_llm_cost_usd": 0.0145,
+    "model_used": "tiered-reasoning-v1"
+  }
+}

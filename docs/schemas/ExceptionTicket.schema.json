@@ -1,0 +1,255 @@
+{
+  "$defs": {
+    "Department": {
+      "enum": [
+        "Procurement",
+        "Warehouse & Logistics",
+        "Finance"
+      ],
+      "title": "Department",
+      "type": "string"
+    },
+    "ExceptionType": {
+      "enum": [
+        "PARTIAL_DELIVERY_OVERBILL",
+        "PRICE_VARIANCE",
+        "MISSING_GRN",
+        "DUPLICATE_INVOICE",
+        "UNORDERED_ITEM"
+      ],
+      "title": "ExceptionType",
+      "type": "string"
+    },
+    "LineItemDiff": {
+      "additionalProperties": false,
+      "properties": {
+        "item_code": {
+          "title": "Item Code",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "po_qty": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Po Qty"
+        },
+        "grn_qty": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Grn Qty"
+        },
+        "invoice_qty": {
+          "title": "Invoice Qty",
+          "type": "number"
+        },
+        "po_unit_price": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Po Unit Price"
+        },
+        "unit_price": {
+          "title": "Unit Price",
+          "type": "number"
+        },
+        "variance_amount": {
+          "title": "Variance Amount",
+          "type": "number"
+        }
+      },
+      "required": [
+        "item_code",
+        "invoice_qty",
+        "unit_price",
+        "variance_amount"
+      ],
+      "title": "LineItemDiff",
+      "type": "object"
+    },
+    "RoutingPath": {
+      "enum": [
+        "TIER_0_DETERMINISTIC",
+        "TIER_2_MULTI_AGENT"
+      ],
+      "title": "RoutingPath",
+      "type": "string"
+    },
+    "Telemetry": {
+      "additionalProperties": false,
+      "properties": {
+        "latency_ms": {
+          "minimum": 0,
+          "title": "Latency Ms",
+          "type": "integer"
+        },
+        "tokens_used": {
+          "minimum": 0,
+          "title": "Tokens Used",
+          "type": "integer"
+        },
+        "estimated_cost_usd": {
+          "minimum": 0,
+          "title": "Estimated Cost Usd",
+          "type": "number"
+        },
+        "naive_all_llm_cost_usd": {
+          "minimum": 0,
+          "title": "Naive All Llm Cost Usd",
+          "type": "number"
+        },
+        "model_used": {
+          "title": "Model Used",
+          "type": "string"
+        }
+      },
+      "required": [
+        "latency_ms",
+        "tokens_used",
+        "estimated_cost_usd",
+        "naive_all_llm_cost_usd",
+        "model_used"
+      ],
+      "title": "Telemetry",
+      "type": "object"
+    },
+    "TicketStatus": {
+      "enum": [
+        "OPEN",
+        "ON_HOLD",
+        "ESCALATED",
+        "RESOLVED",
+        "AUTO_APPROVED"
+      ],
+      "title": "TicketStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ticket_id": {
+      "title": "Ticket Id",
+      "type": "string"
+    },
+    "invoice_id": {
+      "title": "Invoice Id",
+      "type": "string"
+    },
+    "po_id": {
+      "title": "Po Id",
+      "type": "string"
+    },
+    "grn_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Grn Id"
+    },
+    "vendor_name": {
+      "title": "Vendor Name",
+      "type": "string"
+    },
+    "status": {
+      "$ref": "#/$defs/TicketStatus",
+      "default": "OPEN"
+    },
+    "routing_path": {
+      "$ref": "#/$defs/RoutingPath",
+      "default": "TIER_2_MULTI_AGENT"
+    },
+    "exception_type": {
+      "$ref": "#/$defs/ExceptionType"
+    },
+    "assigned_department": {
+      "$ref": "#/$defs/Department"
+    },
+    "sla_hours_remaining": {
+      "minimum": 0,
+      "title": "Sla Hours Remaining",
+      "type": "integer"
+    },
+    "confidence_score": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence Score",
+      "type": "number"
+    },
+    "pii_redacted_fields": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Pii Redacted Fields",
+      "type": "array"
+    },
+    "root_cause_summary": {
+      "minLength": 1,
+      "title": "Root Cause Summary",
+      "type": "string"
+    },
+    "line_item_diffs": {
+      "items": {
+        "$ref": "#/$defs/LineItemDiff"
+      },
+      "title": "Line Item Diffs",
+      "type": "array"
+    },
+    "recommended_action": {
+      "minLength": 1,
+      "title": "Recommended Action",
+      "type": "string"
+    },
+    "drafted_communication": {
+      "minLength": 1,
+      "title": "Drafted Communication",
+      "type": "string"
+    },
+    "telemetry": {
+      "$ref": "#/$defs/Telemetry"
+    }
+  },
+  "required": [
+    "ticket_id",
+    "invoice_id",
+    "po_id",
+    "vendor_name",
+    "exception_type",
+    "assigned_department",
+    "sla_hours_remaining",
+    "confidence_score",
+    "root_cause_summary",
+    "recommended_action",
+    "drafted_communication",
+    "telemetry"
+  ],
+  "title": "ExceptionTicket",
+  "type": "object"
+}
