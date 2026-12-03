@@ -1,0 +1,242 @@
+{
+  "$defs": {
+    "GRNLine": {
+      "additionalProperties": false,
+      "properties": {
+        "item_code": {
+          "title": "Item Code",
+          "type": "string"
+        },
+        "qty": {
+          "minimum": 0,
+          "title": "Qty",
+          "type": "number"
+        }
+      },
+      "required": [
+        "item_code",
+        "qty"
+      ],
+      "title": "GRNLine",
+      "type": "object"
+    },
+    "GoodsReceiptNote": {
+      "additionalProperties": false,
+      "properties": {
+        "grn_id": {
+          "title": "Grn Id",
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/GRNLine"
+          },
+          "title": "Lines",
+          "type": "array"
+        }
+      },
+      "required": [
+        "grn_id",
+        "lines"
+      ],
+      "title": "GoodsReceiptNote",
+      "type": "object"
+    },
+    "Invoice": {
+      "additionalProperties": false,
+      "properties": {
+        "invoice_id": {
+          "title": "Invoice Id",
+          "type": "string"
+        },
+        "vendor_name": {
+          "title": "Vendor Name",
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/InvoiceLine"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "vendor_bank_iban": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vendor Bank Iban"
+        },
+        "contact_phone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contact Phone"
+        },
+        "tax_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tax Id"
+        }
+      },
+      "required": [
+        "invoice_id",
+        "vendor_name",
+        "lines"
+      ],
+      "title": "Invoice",
+      "type": "object"
+    },
+    "InvoiceLine": {
+      "additionalProperties": false,
+      "properties": {
+        "item_code": {
+          "title": "Item Code",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "qty": {
+          "minimum": 0,
+          "title": "Qty",
+          "type": "number"
+        },
+        "unit_price": {
+          "minimum": 0,
+          "title": "Unit Price",
+          "type": "number"
+        }
+      },
+      "required": [
+        "item_code",
+        "qty",
+        "unit_price"
+      ],
+      "title": "InvoiceLine",
+      "type": "object"
+    },
+    "POLine": {
+      "additionalProperties": false,
+      "properties": {
+        "item_code": {
+          "title": "Item Code",
+          "type": "string"
+        },
+        "qty": {
+          "minimum": 0,
+          "title": "Qty",
+          "type": "number"
+        },
+        "unit_price": {
+          "minimum": 0,
+          "title": "Unit Price",
+          "type": "number"
+        }
+      },
+      "required": [
+        "item_code",
+        "qty",
+        "unit_price"
+      ],
+      "title": "POLine",
+      "type": "object"
+    },
+    "PurchaseOrder": {
+      "additionalProperties": false,
+      "properties": {
+        "po_id": {
+          "title": "Po Id",
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/POLine"
+          },
+          "title": "Lines",
+          "type": "array"
+        }
+      },
+      "required": [
+        "po_id",
+        "lines"
+      ],
+      "title": "PurchaseOrder",
+      "type": "object"
+    },
+    "Scenario": {
+      "enum": [
+        "CLEAN",
+        "PARTIAL_DELIVERY_OVERBILL",
+        "PRICE_VARIANCE",
+        "MISSING_GRN",
+        "DUPLICATE_INVOICE"
+      ],
+      "title": "Scenario",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One invoice, its purchase order and its goods receipt note.\n\n`grn` is None when nothing was received (MISSING_GRN scenario).",
+  "properties": {
+    "triplet_id": {
+      "title": "Triplet Id",
+      "type": "string"
+    },
+    "scenario": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Scenario"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "invoice": {
+      "$ref": "#/$defs/Invoice"
+    },
+    "po": {
+      "$ref": "#/$defs/PurchaseOrder"
+    },
+    "grn": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GoodsReceiptNote"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "triplet_id",
+    "invoice",
+    "po"
+  ],
+  "title": "DocumentTriplet",
+  "type": "object"
+}

@@ -1,0 +1,90 @@
+{
+  "$defs": {
+    "Stage": {
+      "enum": [
+        "match_gate",
+        "redaction",
+        "investigator",
+        "router",
+        "drafter",
+        "fallback"
+      ],
+      "title": "Stage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "log_id": {
+      "title": "Log Id",
+      "type": "string"
+    },
+    "ticket_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ticket Id"
+    },
+    "stage": {
+      "$ref": "#/$defs/Stage"
+    },
+    "latency_ms": {
+      "minimum": 0,
+      "title": "Latency Ms",
+      "type": "integer"
+    },
+    "tokens_used": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Tokens Used",
+      "type": "integer"
+    },
+    "estimated_cost_usd": {
+      "default": 0.0,
+      "minimum": 0,
+      "title": "Estimated Cost Usd",
+      "type": "number"
+    },
+    "naive_all_llm_cost_usd": {
+      "default": 0.0,
+      "minimum": 0,
+      "title": "Naive All Llm Cost Usd",
+      "type": "number"
+    },
+    "model_used": {
+      "default": "none",
+      "title": "Model Used",
+      "type": "string"
+    },
+    "pii_redaction_events": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Pii Redaction Events",
+      "type": "integer"
+    },
+    "fallback_triggered": {
+      "default": false,
+      "title": "Fallback Triggered",
+      "type": "boolean"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "log_id",
+    "stage",
+    "latency_ms",
+    "created_at"
+  ],
+  "title": "TelemetryLog",
+  "type": "object"
+}
