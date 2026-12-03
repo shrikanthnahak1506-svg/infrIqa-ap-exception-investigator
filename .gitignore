@@ -1,0 +1,23 @@
+# Run from C:\GITHUB-anshumanhq\infrIqa-ap-exception-investigator
+@'
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Test / tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Benchmark outputs — keep one labelled sample committed under results/sample/
+results/*
+!results/sample/
+!results/sample/**
+
+# OS noise
+.DS_Store
+Thumbs.db
+'@ | Out-File -Encoding utf8 .gitignore

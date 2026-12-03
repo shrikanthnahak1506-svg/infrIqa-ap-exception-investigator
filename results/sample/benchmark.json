@@ -1,0 +1,2448 @@
+{
+  "run_id": "20261203T025150Z",
+  "banner": "MOCK \u2014 NOT REAL AI PERFORMANCE (harness smoke run only)",
+  "source": "mock",
+  "corpus_size": 120,
+  "scenarios": [
+    "CLEAN",
+    "DUPLICATE_INVOICE",
+    "MISSING_GRN",
+    "PARTIAL_DELIVERY_OVERBILL",
+    "PRICE_VARIANCE"
+  ],
+  "started_at": "2026-12-03T02:51:50.207568+00:00",
+  "aggregate": {
+    "by_mode": {
+      "naive": {
+        "requests": 120,
+        "success": 120,
+        "failed": 0,
+        "avg_latency_ms": 2184.2,
+        "median_latency_ms": 2184.2,
+        "p95_latency_ms": 2184.2,
+        "p99_latency_ms": 2184.2,
+        "input_tokens_total": 81600,
+        "output_tokens_total": 45600,
+        "estimated_cost_usd_total": 0.7644,
+        "cost_per_successful_exception_usd": 0.00637,
+        "retries": 0
+      },
+      "tiered": {
+        "requests": 120,
+        "success": 120,
+        "failed": 0,
+        "avg_latency_ms": 579.7,
+        "median_latency_ms": 724.0,
+        "p95_latency_ms": 724.0,
+        "p99_latency_ms": 724.0,
+        "input_tokens_total": 21120,
+        "output_tokens_total": 13440,
+        "estimated_cost_usd_total": 0.21504,
+        "cost_per_successful_exception_usd": 0.001792,
+        "retries": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0001",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0001",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0002",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0002",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0003",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0003",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0004",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0004",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0005",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0005",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0006",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0006",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0007",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0007",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0008",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0008",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0009",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0009",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0010",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0010",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0011",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0011",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0012",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0012",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0013",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0013",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0014",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0014",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0015",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0015",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0016",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0016",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0017",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0017",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0018",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0018",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0019",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0019",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0020",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0020",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0021",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0021",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0022",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0022",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0023",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0023",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0024",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0024",
+      "scenario": "CLEAN",
+      "ok": true,
+      "latency_ms": 2.4,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_usd": 0.0
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0025",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0025",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0026",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0026",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0027",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0027",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0028",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0028",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0029",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0029",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0030",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0030",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0031",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0031",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0032",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0032",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0033",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0033",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0034",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0034",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0035",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0035",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0036",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0036",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0037",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0037",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0038",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0038",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0039",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0039",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0040",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0040",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0041",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0041",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0042",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0042",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0043",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0043",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0044",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0044",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0045",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0045",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0046",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0046",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0047",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0047",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0048",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0048",
+      "scenario": "PARTIAL_DELIVERY_OVERBILL",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0049",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0049",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0050",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0050",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0051",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0051",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0052",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0052",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0053",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0053",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0054",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0054",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0055",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0055",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0056",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0056",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0057",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0057",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0058",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0058",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0059",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0059",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0060",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0060",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0061",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0061",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0062",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0062",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0063",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0063",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0064",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0064",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0065",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0065",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0066",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0066",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0067",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0067",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0068",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0068",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0069",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0069",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0070",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0070",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0071",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0071",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0072",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0072",
+      "scenario": "PRICE_VARIANCE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0073",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0073",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0074",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0074",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0075",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0075",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0076",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0076",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0077",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0077",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0078",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0078",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0079",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0079",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0080",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0080",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0081",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0081",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0082",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0082",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0083",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0083",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0084",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0084",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0085",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0085",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0086",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0086",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0087",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0087",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0088",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0088",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0089",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0089",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0090",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0090",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0091",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0091",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0092",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0092",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0093",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0093",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0094",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0094",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0095",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0095",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0096",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0096",
+      "scenario": "MISSING_GRN",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0097",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0097",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0098",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0098",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0099",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0099",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0100",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0100",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0101",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0101",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0102",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0102",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0103",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0103",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0104",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0104",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0105",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0105",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0106",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0106",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0107",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0107",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0108",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0108",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0109",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0109",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0110",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0110",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0111",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0111",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0112",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0112",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0113",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0113",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0114",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0114",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0115",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0115",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0116",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0116",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0117",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0117",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0118",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0118",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0119",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0119",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    },
+    {
+      "mode": "naive",
+      "triplet_id": "TRP-0120",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 2184.2,
+      "input_tokens": 680,
+      "output_tokens": 380,
+      "cost_usd": 0.00637
+    },
+    {
+      "mode": "tiered",
+      "triplet_id": "TRP-0120",
+      "scenario": "DUPLICATE_INVOICE",
+      "ok": true,
+      "latency_ms": 724.0,
+      "input_tokens": 220,
+      "output_tokens": 140,
+      "cost_usd": 0.00224
+    }
+  ]
+}

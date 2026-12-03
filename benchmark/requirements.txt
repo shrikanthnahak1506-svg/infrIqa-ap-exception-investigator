@@ -1,0 +1,5 @@
+# Stdlib covers JSON/CSV/argparse.
+# Optional extras:
+matplotlib>=3.8   # charts (skipped gracefully if missing)
+pytest>=8.0       # for tests/test_security_redaction.py
+requests>=2.31    # live-http adapter, once /benchmark is live
