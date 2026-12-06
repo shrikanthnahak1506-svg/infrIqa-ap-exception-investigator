@@ -1,8 +1,20 @@
-.venv/
+# Python Caches & Build Files
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Test / Tooling Caches
 .pytest_cache/
+.mypy_cache/
 .ruff_cache/
-.env
-node_modules/
-.next/
+
+# Benchmark Outputs — keep one labelled sample committed under results/sample/
+results/*
+!results/sample/
+!results/sample/**
+
+# OS Noise
+.DS_Store
+Thumbs.db
