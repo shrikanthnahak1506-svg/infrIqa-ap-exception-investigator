@@ -57,6 +57,7 @@
           "items": {
             "$ref": "#/$defs/InvoiceLine"
           },
+          "minItems": 1,
           "title": "Lines",
           "type": "array"
         },
@@ -173,6 +174,7 @@
           "items": {
             "$ref": "#/$defs/POLine"
           },
+          "minItems": 1,
           "title": "Lines",
           "type": "array"
         }

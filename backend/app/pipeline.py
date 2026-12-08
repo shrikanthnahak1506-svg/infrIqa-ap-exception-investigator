@@ -1,18 +1,23 @@
-"""End-to-end pipeline: redact -> deterministic gate -> (exceptions only) agent swarm.
+"""End-to-end pipeline: validate -> redact -> deterministic gate -> (exceptions only) agent swarm.
 
-Prateek wires `Pipeline.process` into POST /ingest (Task 11).
+Prateek wires `Pipeline.process_payload` (raw JSON) or `Pipeline.process` (validated
+triplet) into POST /ingest (Task 11). Neither raises on bad input or provider outages.
 """
 
 from __future__ import annotations
 
 import time
 import uuid
-from collections.abc import Collection
+from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from enum import Enum
+from typing import Any
+
+from pydantic import ValidationError
 
 from app.agents.llm import count_tokens
+from app.agents.resilience import RetryPolicy
 from app.agents.swarm import build_swarm
 from app.contracts import (
     DocumentTriplet,
@@ -31,14 +36,28 @@ from app.routing import NAIVE_OUTPUT_TOKENS, ModelRouter
 class Outcome(str, Enum):
     AUTO_APPROVED = "AUTO_APPROVED"
     EXCEPTION = "EXCEPTION"
+    NEEDS_REVIEW = "NEEDS_REVIEW"  # input could not be parsed; nothing was matched
+
+
+# Tickets below this confidence go to a human instead of the normal queue.
+LOW_CONFIDENCE_THRESHOLD = 0.6
 
 
 @dataclass
 class PipelineResult:
     outcome: Outcome
-    match: MatchResult
+    match: MatchResult | None
     ticket: ExceptionTicket | None = None
     telemetry: list[TelemetryLog] = field(default_factory=list)
+    diagnostics: list[str] = field(default_factory=list)
+
+
+def _validation_reasons(exc: ValidationError) -> list[str]:
+    reasons = []
+    for err in exc.errors():
+        where = ".".join(str(part) for part in err["loc"]) or "document"
+        reasons.append(f"invalid document: {where}: {err['msg']}")
+    return reasons
 
 
 def _stage_log(stage: Stage, started: float, **extra) -> TelemetryLog:
@@ -52,10 +71,35 @@ def _stage_log(stage: Stage, started: float, **extra) -> TelemetryLog:
 
 
 class Pipeline:
-    def __init__(self, router: ModelRouter, price_tolerance_pct: float = DEFAULT_PRICE_TOLERANCE_PCT) -> None:
+    def __init__(
+        self,
+        router: ModelRouter,
+        price_tolerance_pct: float = DEFAULT_PRICE_TOLERANCE_PCT,
+        retry_policy: RetryPolicy | None = None,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> None:
         self.router = router
         self.price_tolerance_pct = price_tolerance_pct
-        self._swarm = build_swarm(router)
+        self._swarm = build_swarm(router, retry_policy, sleep)
+
+    def process_payload(
+        self,
+        payload: dict[str, Any] | str | bytes,
+        seen_invoice_ids: Collection[str] = frozenset(),
+        ticket_id: str | None = None,
+    ) -> PipelineResult:
+        """Validate raw input first. Malformed documents come back as NEEDS_REVIEW with
+        readable reasons and never reach the gate or any model."""
+        started = time.perf_counter()
+        try:
+            if isinstance(payload, dict):
+                triplet = DocumentTriplet.model_validate(payload)
+            else:
+                triplet = DocumentTriplet.model_validate_json(payload)
+        except ValidationError as exc:
+            log = _stage_log(Stage.FALLBACK, started, model_used="tier0-rules", fallback_triggered=True)
+            return PipelineResult(Outcome.NEEDS_REVIEW, None, None, [log], _validation_reasons(exc))
+        return self.process(triplet, seen_invoice_ids, ticket_id)
 
     def process(
         self,
@@ -87,6 +131,12 @@ class Pipeline:
             }
         )
         swarm_logs: list[TelemetryLog] = state["telemetry"]
+        diagnostics: list[str] = list(state.get("diagnostics", []))
+        confidence = state["confidence_score"]
+        status = TicketStatus.OPEN
+        if confidence < LOW_CONFIDENCE_THRESHOLD:
+            status = TicketStatus.ESCALATED
+            diagnostics.append(f"confidence {confidence} below {LOW_CONFIDENCE_THRESHOLD}: escalated for human review")
 
         tokens = sum(log.tokens_used for log in swarm_logs)
         cost = round(sum(log.estimated_cost_usd for log in swarm_logs), 6)
@@ -97,12 +147,12 @@ class Pipeline:
             po_id=triplet.po.po_id,
             grn_id=triplet.grn.grn_id if triplet.grn else None,
             vendor_name=triplet.invoice.vendor_name,
-            status=TicketStatus.OPEN,
+            status=status,
             routing_path=RoutingPath.TIER_2_MULTI_AGENT,
             exception_type=match.exception_type,
             assigned_department=state["department"],
             sla_hours_remaining=state["sla_hours"],
-            confidence_score=state["confidence_score"],
+            confidence_score=confidence,
             pii_redacted_fields=redaction.redacted_fields,
             root_cause_summary=state["root_cause_summary"],
             line_item_diffs=match.line_diffs,
@@ -118,4 +168,4 @@ class Pipeline:
         )
         logs = [redaction_log, gate_log, *swarm_logs]
         logs = [log.model_copy(update={"ticket_id": ticket.ticket_id}) for log in logs]
-        return PipelineResult(Outcome.EXCEPTION, match, ticket, logs)
+        return PipelineResult(Outcome.EXCEPTION, match, ticket, logs, diagnostics)

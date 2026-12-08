@@ -69,6 +69,15 @@ class ModelRouter:
         llm = {Tier.TIER_0: None, Tier.TIER_1: self.light, Tier.TIER_2: self.reasoning}[tier]
         return ModelSpec(tier=tier, llm=llm, price_per_1k=self.prices[tier])
 
+    def chain_for(self, task: Task) -> list[ModelSpec]:
+        """Models to try in order. Reasoning tasks fall back to the light model."""
+        primary = self.spec_for(task)
+        if primary.tier is Tier.TIER_0:
+            return []
+        if primary.tier is Tier.TIER_2:
+            return [primary, ModelSpec(tier=Tier.TIER_1, llm=self.light, price_per_1k=self.prices[Tier.TIER_1])]
+        return [primary]
+
     def naive_cost(self, tokens: int) -> float:
         """Cost if the same tokens all went to the reasoning model."""
         return tokens / 1000 * self.prices[Tier.TIER_2]

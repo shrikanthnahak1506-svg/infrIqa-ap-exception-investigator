@@ -66,6 +66,8 @@ Rules:
 - A ticket without evidence (`line_item_diffs` empty for a quantity, price or unordered-item exception) is rejected.
 - `grn_id` is `null` for MISSING_GRN.
 - `line_item_diffs[]` may include `po_unit_price` (the PO price, for price variances). `po_qty` and `grn_qty` may be `null`.
+- `status` is `ESCALATED` when `confidence_score` is below 0.6. That includes every ticket where the model answer was rejected or no model was available (confidence is capped at 0.5 in those cases).
+- Invoice and PO must each have at least one line. Malformed documents are not turned into tickets: `Pipeline.process_payload` returns `NEEDS_REVIEW` with readable reasons.
 - Routing: Partial delivery and Missing GRN go to Warehouse & Logistics (SLA 24h). Price variance and Unordered item go to Procurement (48h). Duplicate invoice goes to Finance (12h).
 
 ## TelemetryLog

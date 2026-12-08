@@ -11,12 +11,14 @@ import json
 import operator
 import time
 import uuid
+from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Annotated, Any, TypedDict
 
 from langgraph.graph import END, START, StateGraph
 
 from app.agents import explain
+from app.agents.resilience import CallOutcome, RetryPolicy, call_with_fallback
 from app.contracts import Department, DocumentTriplet, ExceptionType, Stage, TelemetryLog
 from app.guardrails.redaction import redact_text
 from app.matching.gate import MatchResult
@@ -67,6 +69,7 @@ class SwarmState(TypedDict, total=False):
     recommended_action: str
     drafted_communication: str
     telemetry: Annotated[list[TelemetryLog], operator.add]
+    diagnostics: Annotated[list[str], operator.add]
 
 
 def build_facts(triplet: DocumentTriplet, match: MatchResult) -> explain.Facts:
@@ -98,46 +101,67 @@ def cites_evidence(text: str, facts: explain.Facts) -> bool:
     return not items or any(code in text for code in items)
 
 
-def _log(stage: Stage, started: float, spec_name: str, tokens: int, cost: float, fallback: bool) -> TelemetryLog:
+def _log(stage: Stage, started: float, outcome: CallOutcome, fallback: bool) -> TelemetryLog:
     return TelemetryLog(
         log_id=f"TEL-{uuid.uuid4().hex[:10]}",
         stage=stage,
         latency_ms=int((time.perf_counter() - started) * 1000),
-        tokens_used=tokens,
-        estimated_cost_usd=round(cost, 6),
-        model_used=spec_name,
+        tokens_used=outcome.tokens,
+        estimated_cost_usd=round(outcome.cost, 6),
+        model_used=outcome.model,
         fallback_triggered=fallback,
         created_at=datetime.now(UTC),
     )
 
 
-def build_swarm(router: ModelRouter):
+def _diagnostics(stage: Stage, outcome: CallOutcome, note: str | None = None) -> list[str]:
+    out = [f"{stage.value}: {error}" for error in outcome.errors]
+    if outcome.switched and outcome.response is not None:
+        out.append(f"{stage.value}: answered by fallback model {outcome.model}")
+    if outcome.response is None:
+        out.append(f"{stage.value}: all models failed, used deterministic text")
+    if note:
+        out.append(f"{stage.value}: {note}")
+    return out
+
+
+def build_swarm(router: ModelRouter, policy: RetryPolicy | None = None, sleep: Callable[[float], None] = time.sleep):
+    policy = policy or RetryPolicy()
+
+    def call(task: Task, system_key: str, facts: explain.Facts) -> CallOutcome:
+        return call_with_fallback(
+            router.chain_for(task), _SYSTEMS[system_key], _prompt(system_key, facts), policy, sleep
+        )
+
     def investigator(state: SwarmState) -> dict[str, Any]:
         started = time.perf_counter()
         facts = build_facts(state["triplet"], state["match"])
-        spec = router.spec_for(Task.ROOT_CAUSE)
-        resp = spec.llm.complete(_SYSTEMS["root_cause"], _prompt("root_cause", facts))
+        outcome = call(Task.ROOT_CAUSE, "root_cause", facts)
 
-        summary, confidence, fallback = "", 0.0, False
+        note = None
         try:
-            data = json.loads(resp.text)
+            if outcome.response is None:
+                raise ValueError("no model answered")
+            data = json.loads(outcome.response.text)
             summary = str(data["root_cause_summary"]).strip()
             confidence = float(data["confidence_score"])
             if not 0.0 <= confidence <= 1.0 or not cites_evidence(summary, facts):
                 raise ValueError("answer lacks evidence or has an invalid confidence")
-        except (ValueError, KeyError, TypeError):
-            fallback = True
+            used_template = False
+        except (ValueError, KeyError, TypeError) as exc:
+            if outcome.response is not None:
+                note = f"rejected model answer ({exc})"
+            used_template = True
             summary = explain.deterministic_summary(facts)
             confidence = min(explain.CONFIDENCE_BY_TYPE[facts["exception_type"]], FALLBACK_CONFIDENCE_CAP)
 
-        log = _log(
-            Stage.INVESTIGATOR, started, spec.llm.name, resp.total_tokens, spec.cost(resp.total_tokens), fallback
-        )
+        log = _log(Stage.INVESTIGATOR, started, outcome, used_template or outcome.degraded)
         return {
             "root_cause_summary": summary,
             "confidence_score": round(confidence, 2),
             "recommended_action": explain.recommended_action(facts),
             "telemetry": [log],
+            "diagnostics": _diagnostics(Stage.INVESTIGATOR, outcome, note),
         }
 
     def ownership_router(state: SwarmState) -> dict[str, Any]:
@@ -145,30 +169,35 @@ def build_swarm(router: ModelRouter):
         kind = state["match"].exception_type
         department = DEPARTMENT_BY_TYPE[kind]  # policy table decides; the model only explains
         facts = {**build_facts(state["triplet"], state["match"]), "department": department.value}
-        spec = router.spec_for(Task.ROUTE_OWNERSHIP)
-        resp = spec.llm.complete(_SYSTEMS["route_rationale"], _prompt("route_rationale", facts))
-        rationale = resp.text.strip() or explain.routing_rationale(facts, department.value)
-        log = _log(Stage.ROUTER, started, spec.llm.name, resp.total_tokens, spec.cost(resp.total_tokens), False)
+        outcome = call(Task.ROUTE_OWNERSHIP, "route_rationale", facts)
+        text = outcome.response.text.strip() if outcome.response else ""
+        rationale = text or explain.routing_rationale(facts, department.value)
+        log = _log(Stage.ROUTER, started, outcome, outcome.degraded or not text)
         return {
             "department": department,
             "sla_hours": SLA_HOURS_BY_TYPE[kind],
             "routing_rationale": rationale,
             "telemetry": [log],
+            "diagnostics": _diagnostics(Stage.ROUTER, outcome),
         }
 
     def drafter(state: SwarmState) -> dict[str, Any]:
         started = time.perf_counter()
         base = build_facts(state["triplet"], state["match"])
         facts = {**base, "summary": state["root_cause_summary"], "action": state["recommended_action"]}
-        spec = router.spec_for(Task.DRAFT)
-        resp = spec.llm.complete(_SYSTEMS["draft"], _prompt("draft", facts))
+        outcome = call(Task.DRAFT, "draft", facts)
 
-        text, _ = redact_text(resp.text.strip())  # output guard: never emit PII-looking strings
-        fallback = not (text.startswith("Subject:") and base["invoice_id"] in text)
-        if fallback:
+        text, _ = redact_text(outcome.response.text.strip()) if outcome.response else ("", None)
+        rejected = not (text.startswith("Subject:") and base["invoice_id"] in text)
+        note = "rejected model draft (no subject line or invoice id)" if rejected and outcome.response else None
+        if rejected:
             text = explain.draft_communication(base, state["root_cause_summary"], state["recommended_action"])
-        log = _log(Stage.DRAFTER, started, spec.llm.name, resp.total_tokens, spec.cost(resp.total_tokens), fallback)
-        return {"drafted_communication": text, "telemetry": [log]}
+        log = _log(Stage.DRAFTER, started, outcome, rejected or outcome.degraded)
+        return {
+            "drafted_communication": text,
+            "telemetry": [log],
+            "diagnostics": _diagnostics(Stage.DRAFTER, outcome, note),
+        }
 
     graph = StateGraph(SwarmState)
     graph.add_node("investigator", investigator)

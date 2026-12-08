@@ -73,7 +73,7 @@ class InvoiceLine(_Model):
 class Invoice(_Model):
     invoice_id: str
     vendor_name: str
-    lines: list[InvoiceLine]
+    lines: list[InvoiceLine] = Field(min_length=1)
     # PII / bank details. Always redacted before any LLM call.
     vendor_bank_iban: str | None = None
     contact_phone: str | None = None
@@ -88,7 +88,7 @@ class POLine(_Model):
 
 class PurchaseOrder(_Model):
     po_id: str
-    lines: list[POLine]
+    lines: list[POLine] = Field(min_length=1)
 
 
 class GRNLine(_Model):
