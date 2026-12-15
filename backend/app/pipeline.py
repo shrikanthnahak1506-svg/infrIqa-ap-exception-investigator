@@ -140,7 +140,11 @@ class Pipeline:
 
         tokens = sum(log.tokens_used for log in swarm_logs)
         cost = round(sum(log.estimated_cost_usd for log in swarm_logs), 6)
+        naive_cost = round(self.router.naive_cost(tokens), 6)
         latency = redaction_log.latency_ms + gate_log.latency_ms + sum(log.latency_ms for log in swarm_logs)
+        # Store the whole hypothetical all-LLM baseline once on the gate event, so
+        # persisted stage logs can power /ops-metrics without duplicating the cost.
+        gate_log = gate_log.model_copy(update={"naive_all_llm_cost_usd": naive_cost})
         ticket = ExceptionTicket(
             ticket_id=ticket_id or f"EXC-{triplet.invoice.invoice_id}",
             invoice_id=triplet.invoice.invoice_id,
@@ -162,7 +166,7 @@ class Pipeline:
                 latency_ms=latency,
                 tokens_used=tokens,
                 estimated_cost_usd=cost,
-                naive_all_llm_cost_usd=round(self.router.naive_cost(tokens), 6),
+                naive_all_llm_cost_usd=naive_cost,
                 model_used=self.router.model_label,
             ),
         )

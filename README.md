@@ -15,7 +15,7 @@ Built for the Infriqa hackathon. Final submission on Unstop: **20 Dec 2026, 11:5
 | Tiered model routing, Docker, CI | Done (#10) | Lidiya |
 | Fallback and retry engine | Done (#16) | Lidiya |
 | Benchmark harness, security tests | Harness done, real run pending (#20, #21) | Anshuman |
-| Synthetic data, database, FastAPI API | In progress (#2, #4, #8, #11) | Prateek |
+| Synthetic data, database, FastAPI API | Done locally (#2, #4, #8, #11, #15, #17, #24) | Prateek |
 | Next.js dashboard | In progress (#5, #9, #12) | Shrikant |
 | Live deployment on infriqa.ai | Pending (#13) | Lidiya |
 
@@ -106,7 +106,8 @@ Docker:
 
 ```powershell
 docker build -t infriqa-backend backend
-docker run --rm infriqa-backend
+docker run --rm -p 8000:8000 infriqa-backend
+# In another terminal: Invoke-RestMethod http://127.0.0.1:8000/health
 ```
 
 ## Using the pipeline
@@ -129,7 +130,15 @@ The ticket format is described in [docs/contracts.md](docs/contracts.md), with J
 
 ## API
 
-The REST API is being built by Prateek (#8, #15, #17): `POST /ingest`, `GET /exceptions`, `GET /exceptions/{id}`, `POST /exceptions/{id}/resolve`, `GET /ops-metrics` and `POST /benchmark`. This section will list request and response examples once it lands.
+The FastAPI backend is available now. It persists the pipeline result, per-stage telemetry and immutable audit entries through Alembic-managed PostgreSQL-compatible tables. The API also supports the synthetic corpus, live `/ops-metrics`, a same-dataset `/benchmark` comparison, split-shipment reconciliation, vendor profiles and exportable audit packets.
+
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload
+```
+
+See [docs/API.md](docs/API.md) for setup, database configuration, upload formats and request examples.
 
 ## Benchmarks
 
@@ -139,13 +148,13 @@ The harness in [benchmark/](benchmark/README.md) compares sending every invoice 
 python -m benchmark --source mock --corpus-size 120 --out results
 ```
 
-The files in `results/sample/` come from the **mock** adapter. They only prove the harness runs end to end and are not AI performance results. Real numbers need the live `/benchmark` endpoint (#17), a deployed app (#13) and real provider prices in `backend/app/routing.py`. The current prices there are placeholders.
+The files in `results/sample/` come from the **mock** adapter. They only prove the harness runs end to end and are not AI performance results. The backend now exposes `POST /benchmark`, which compares the same corpus through estimated naive all-LLM routing and the real local tiered pipeline. Real provider numbers still require a deployed app, configured provider models and non-placeholder prices in `backend/app/routing.py`.
 
 ## Testing
 
 | Suite | Command | Covers |
 |---|---|---|
-| Backend | `cd backend; pytest -q` | Contracts, match gate, redaction, agents, routing costs, fallback and retry, malformed input |
+| Backend | `cd backend; pytest -q` | Contracts, matching, redaction, agents, generator, migrations, immutable audit log, FastAPI, telemetry, benchmark and stretch endpoints |
 | Security | `pytest tests -q` from the repo root (uses the backend venv) | Redaction and resilience rules against the benchmark corpus |
 
 CI runs the backend suite, `ruff`, the schema check and a Docker build on every push and pull request.
