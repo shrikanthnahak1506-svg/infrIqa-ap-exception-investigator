@@ -35,7 +35,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t infriqa-backend:ci backend
-      - run: docker run --rm infriqa-backend:ci
+      - name: Start API image and check health
+        run: |
+          docker run -d --name infriqa-backend-ci -p 8000:8000 infriqa-backend:ci
+          for _ in {1..20}; do
+            if curl --fail --silent --show-error http://localhost:8000/health; then exit 0; fi
+            sleep 1
+          done
+          docker logs infriqa-backend-ci
+          exit 1
+      - if: always()
+        run: docker rm -f infriqa-backend-ci || true
 
   # Skips itself until Shrikant adds frontend/package.json and package-lock.json.
   frontend:

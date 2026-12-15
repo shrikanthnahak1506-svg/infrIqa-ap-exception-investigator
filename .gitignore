@@ -18,3 +18,9 @@ results/*
 # OS Noise
 .DS_Store
 Thumbs.db
+
+# Local application data and configuration
+.env
+.env.*
+backend/*.db
+backend/data/
