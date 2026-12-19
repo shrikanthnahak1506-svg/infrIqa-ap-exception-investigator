@@ -1,0 +1,6 @@
+{
+  "name": "InfrIQa AP Exception Investigator",
+  "description": "Accounts Payable 3-way match gate, PII-redacted multi-agent exception investigator, benchmark harness, and immutable audit workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

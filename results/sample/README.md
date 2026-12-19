@@ -1,4 +1,4 @@
-﻿# Sample benchmark output (MOCK)
+# Sample benchmark output (MOCK)
 
 Produced by `python -m benchmark --source mock --corpus-size 120 --out results`
 on 2026-12-03. Every file here is stamped **MOCK — NOT REAL AI PERFORMANCE**.

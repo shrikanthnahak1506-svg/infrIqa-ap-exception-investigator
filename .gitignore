@@ -1,3 +1,11 @@
+# Node / Vite / Build
+node_modules/
+build/
+dist/
+coverage/
+server.js
+*.log
+
 # Python Caches & Build Files
 __pycache__/
 *.py[cod]
@@ -22,5 +30,6 @@ Thumbs.db
 # Local application data and configuration
 .env
 .env.*
+!.env.example
 backend/*.db
 backend/data/
